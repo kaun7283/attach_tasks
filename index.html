@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Tarefas de hoje</h1>
+
+    <input class="input-text" type="text">
+    <button class="button-adicionar" onclick="adicionar()">Adicionar</button>
+
+    <ol class="listas" id="lista-tarefas">
+        <!-- As tarefas serão adicionadas aqui -->
+    </ol>
+
+    <br><br>
+    
+    <button class="button-remover" onclick="remover()">remover</button>
+    
+    <script>
+        function adicionar() {
+            
+            const input = document.querySelector('input');
+            const tarefa = input.value.trim();
+            if (tarefa) {
+                const li = document.createElement('li');
+                li.textContent = tarefa;
+                document.getElementById('lista-tarefas').appendChild(li);
+                input.value = '';
+                alert('tarefa adicionada')
+            }
+        }
+    </script>
+
+    <script>
+        function remover() {
+            const lista = document.getElementById('lista-tarefas');
+            lista.removeChild(lista.lastChild);
+            alert('tarefa removida')
+        }
+    </script>
+</body>
+</html>
